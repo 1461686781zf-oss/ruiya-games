@@ -12,6 +12,24 @@
 <style>
   button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  .terms-entry{display:block;width:100%;margin-top:14px;padding:13px 14px;border-radius:14px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:900;color:#ffe9a8;text-align:center;
+    border:1.5px solid rgba(245,197,66,.65);background:rgba(0,0,0,.32);}
+  .terms-entry:active{transform:scale(.98);}
+  .terms-modal{z-index:80;}
+  .terms-sheet{max-width:560px;}
+  .terms-body{text-align:left;font-size:14px;line-height:1.85;color:#e6fff6;}
+  .terms-body h3{color:var(--gold2);font-size:16px;margin:16px 0 4px;}
+  .terms-body p{margin:0 0 6px;}
+  .terms-body ol{margin:0;padding-left:22px;}
+  .terms-body li{margin-bottom:7px;}
+  .terms-body b{color:#ffe9a8;}
+  .agree-row{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;color:#d9fff4;
+    line-height:1.6;margin:12px 2px 2px;cursor:pointer;}
+  .agree-row input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#f5c542;}
+  .agree-row button{border:none;background:none;padding:0;font:inherit;font-weight:900;color:var(--gold2);
+    text-decoration:underline;cursor:pointer;}
 </style>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -189,26 +207,6 @@
   .ad-note{margin:8px 0 0;font-size:11px;color:rgba(255,246,221,.65);}
   .ad-mini-btn{margin-left:6px;padding:3px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:900;font-size:13px;
     border:1.5px solid #ffe9a8;color:#5c3a04;background:linear-gradient(180deg,#ffe9a8,#f5c542);}
-  /* ---------- withdraw (entertainment demo) ---------- */
-  .wd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
-  .wd-tab{min-height:46px;border-radius:13px;cursor:pointer;font-size:16px;font-weight:900;
-    border:1.5px solid rgba(159,232,216,.45);background:rgba(0,0,0,.3);color:#d9fff4;font-family:inherit;}
-  .wd-tab.on-wechat{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;border-color:#86efac;}
-  .wd-tab.on-alipay{background:linear-gradient(180deg,#38bdf8,#0369a1);color:#fff;border-color:#7dd3fc;}
-  .wd-bound{background:rgba(0,0,0,.32);border:1px solid rgba(255,223,138,.3);border-radius:13px;
-    padding:10px 12px;font-size:14px;line-height:1.7;margin-bottom:12px;color:#e6fff6;}
-  .wd-bound b{color:var(--gold2);}
-  .wd-hint{font-size:13px;color:#ffe9a8;line-height:1.6;margin:2px 0 12px;}
-  .wd-sec{font-weight:900;color:var(--gold2);margin:14px 0 8px;font-size:15px;}
-  .wd-bal{font-size:15px;margin-bottom:10px;color:#e6fff6;}
-  .wd-bal b{color:var(--gold);font-size:19px;}
-  .wd-rec{background:rgba(0,0,0,.32);border:1px solid rgba(255,223,138,.25);border-radius:13px;
-    padding:9px 12px;font-size:14px;line-height:1.65;margin-bottom:8px;color:#e6fff6;}
-  .wd-rec .st{color:#fbbf24;font-weight:900;}
-  .wd-empty{font-size:14px;color:rgba(255,246,221,.75);margin-bottom:8px;}
-  .wd-note{font-size:12px;line-height:1.65;color:#ffe9a8;background:rgba(0,0,0,.35);
-    border:1px dashed rgba(245,197,66,.55);border-radius:11px;padding:8px 10px;margin-top:14px;text-align:left;}
-
   /* ---------- modals ---------- */
   .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;
     background:rgba(2,18,16,.78);backdrop-filter:blur(3px);}
@@ -440,7 +438,6 @@
     <span class="bar-bal" id="barBalance"></span>
     <span class="conn-status" id="connStatus"><span class="conn-dot"></span><span class="conn-text">连接中…</span></span>
     <span class="spacer"></span>
-    <button class="mini-btn hidden" id="withdrawBtn">提现</button>
     <button class="mini-btn ghost hidden" id="logoutBtn">退出登录</button>
   </section>
 
@@ -475,7 +472,7 @@
         <span class="card-go">进入</span>
       </button>
     </div>
-    <p class="disclaimer">虚拟金币娱乐 · 不能充值 · 提现为娱乐演示 · 三款游戏共用同一余额</p>
+    <button class="terms-entry" id="termsBtnHome" type="button">📜 法律声明与免责协议（纯娱乐 · 不能充值 · 不能提现）</button>
   </section>
 
   <div id="bountyView" class="view hidden">
@@ -569,8 +566,6 @@
       </div>
     </div>
   </section>
-
-  <p class="disclaimer">虚拟金币娱乐 · 不能充值 · 提现为娱乐演示 · 与主页共用同一余额</p>
   </div>
 
   <div id="mahjongView" class="view hidden">
@@ -608,7 +603,6 @@
         </div>
       </div>
     </section>
-    <p class="disclaimer">虚拟金币娱乐 · 不能充值 · 提现为娱乐演示 · 与主页共用同一余额</p>
   </div>
 
   <div id="canadaView" class="view hidden">
@@ -654,7 +648,6 @@
     </section>
     <div class="sec-title">历史开奖（最近 20 期）</div>
     <section class="panel"><div class="ca-history" id="caHistory"><div class="wd-empty">暂无开奖记录</div></div></section>
-    <p class="disclaimer">虚拟金币娱乐 · 不能充值 · 提现为娱乐演示 · 与主页共用同一余额</p>
   </div>
 </main>
 
@@ -669,7 +662,6 @@
       <li><b>金牌变百搭：</b>带「金」标记的牌参与消除时不消失，原地变成百搭，可替代任意普通牌参与下一轮连锁。</li>
       <li><b>「胡」夺宝：</b>出现 3 个或以上「胡」触发 10 次免费旋转，免费旋转中再出现 3 个以上追加 5 次；夺宝另奖投注 ×2。</li>
       <li><b>连锁倍数：</b>普通旋转 ×1 → ×2 → ×3 → ×5；免费旋转 ×2 → ×4 → ×6 → ×10。</li>
-      <li><b>虚拟金币：</b>仅供娱乐，不能充值，提现为娱乐演示，与主页共用同一余额。</li>
     </ul></div>
     <button class="close-btn" id="mjRulesClose">知道了</button>
   </div>
@@ -684,7 +676,6 @@
     <div class="rules-text"><ul style="margin:0;padding-left:20px;">
       <li><b>下注：</b>选筹码后点项目即可下注，可多项同时下注；封盘前可清空并退回本期下注。</li>
       <li><b>结算：</b>开奖后命中的项目按赔率派彩（含本金），未命中项目不返还。</li>
-      <li><b>虚拟金币：</b>仅供娱乐，不能充值，提现为娱乐演示，与主页共用同一余额。</li>
     </ul></div>
     <button class="close-btn" id="caRulesClose">知道了</button>
   </div>
@@ -713,7 +704,6 @@
         <li><b>百搭符号：</b>只出现在第 2、3、4 轴，可替代除夺宝外的任意符号。</li>
         <li><b>夺宝符号：</b>初始画面出现 3 / 4 / 5 个，分别奖励投注的 ×2 / ×5 / ×20，并触发免费旋转三选一：20 次（倍数 ×1/×2/×3/×5）、10 次（×3/×6/×9/×20）、5 次（×6/×12/×18/×40）。免费旋转中再次出现 3 个以上夺宝可重复触发。</li>
         <li><b>中奖线：</b>从最左轴开始，相同符号（百搭可替代）连续出现 3 个以上即中奖；多条线同时中奖时赔付相加。</li>
-        <li><b>虚拟金币：</b>本游戏仅供娱乐，账号余额通过发放到账，余额不足请等待发放，不能充值；提现入口为娱乐演示效果，不涉及真实资金。</li>
       </ul>
       <p style="margin:12px 0 0;font-weight:900;color:var(--gold2);">20 条中奖线</p>
       <div class="lines-grid" id="linesGrid"></div>
@@ -747,57 +737,57 @@
         <label for="authPass2">再次输入密码</label>
         <input id="authPass2" type="password" autocomplete="new-password" maxlength="32" placeholder="和上面填一样" />
       </div>
+      <label class="agree-row"><input type="checkbox" id="agreeTerms" checked />
+        <span>已阅读并同意<button type="button" id="termsBtnAuth">《法律声明与免责协议》</button>（纯娱乐 · 不能充值 · 不能提现）</span>
+      </label>
       <button class="auth-submit" id="authSubmit" type="submit">登录并进入游戏</button>
       <div class="form-error" id="authError" role="alert"></div>
     </form>
     <div class="conn-status" id="authConn"><span class="conn-dot"></span><span class="conn-text">正在连接云端…</span></div>
-    <p class="auth-foot">虚拟金币娱乐 · 不能充值 · 提现为娱乐演示<br>
-      新账号初始余额为 0，注册后请等待发放资金<br>换设备首次登录若查不到账号，请稍等片刻再试</p>
+    <p class="auth-foot">新账号初始余额为 0，注册后请等待发放资金<br>换设备首次登录若查不到账号，请稍等片刻再试</p>
   </div>
 </div>
 
 
-<!-- withdraw (entertainment demo, local only) -->
-<div class="modal hidden" id="withdrawModal" role="dialog" aria-modal="true" aria-label="提现">
-  <div class="sheet">
-    <h2>提现</h2>
-    <p class="sub">选择到账方式，绑定账号后提交提现申请</p>
-    <div class="wd-tabs" role="tablist">
-      <button class="wd-tab" id="wdTabWechat" role="tab">微信</button>
-      <button class="wd-tab" id="wdTabAlipay" role="tab">支付宝</button>
-    </div>
-    <div class="wd-bound" id="wdBoundInfo">尚未绑定账号</div>
 
-    <div class="wd-sec" id="wdBindTitle">绑定微信账号</div>
-    <div class="field">
-      <label for="wdName">真实姓名（实名）</label>
-      <input id="wdName" maxlength="20" placeholder="请输入实名姓名" autocomplete="off" />
+<!-- legal terms -->
+<div class="modal hidden terms-modal" id="termsModal" role="dialog" aria-modal="true" aria-label="法律声明与免责协议">
+  <div class="sheet terms-sheet">
+    <h2>法律声明与免责协议</h2>
+    <p class="sub">纯娱乐 · 纯体验 · 不能充值 · 不能提现</p>
+    <div class="terms-body">
+      <h3>一、游戏性质</h3>
+      <ol>
+        <li>本游戏（欢乐三合一：赏金女王、麻将胡了、加拿大28）为<b>纯娱乐、纯体验</b>的休闲小游戏，仅供朋友之间娱乐消遣。</li>
+        <li>本游戏<b>不提供任何博彩、赌博服务</b>，不设奖金池，不组织任何形式的赌博活动，也不以任何形式承诺或发放奖金、奖品。</li>
+      </ol>
+      <h3>二、虚拟金币</h3>
+      <ol>
+        <li>游戏内「金币」为<b>虚拟道具，没有任何现金价值</b>，不是货币、不是财产凭证，不代表任何债权或收益权。</li>
+        <li>虚拟金币<b>不能充值购买</b>：本游戏不设任何充值入口，不收取玩家任何费用。</li>
+        <li>虚拟金币<b>不能提现，不能兑换现金、实物或任何有价物品</b>，也不能转让、出售、交易或赠与他人。任何声称可以把本游戏金币换成钱的人或渠道均与本游戏无关，请勿相信，谨防诈骗。</li>
+        <li>虚拟金币只能通过免费方式获得：游戏内游玩、看广告礼包、管理员免费赠送等，且<b>仅限在本游戏内使用</b>。</li>
+        <li>看广告获得的金币是游戏内奖励，与广告收益无关，不构成任何分成或报酬承诺。</li>
+      </ol>
+      <h3>三、账号与数据</h3>
+      <ol>
+        <li>账号与余额数据为娱乐级存储，可能因服务调整、网络或技术原因出现延迟、丢失或清零，<b>不作任何财产凭证</b>，请勿使用重要密码注册。</li>
+        <li>禁止利用漏洞、脚本、外挂等不正当方式刷取金币或干扰游戏；发现此类行为，管理员有权清零金币、封禁账号。</li>
+        <li>本游戏服务可能随时调整、暂停或停止，届时虚拟金币不予兑换、不予补偿。</li>
+      </ol>
+      <h3>四、健康游戏提示</h3>
+      <ol>
+        <li>未满 18 周岁的用户请在监护人陪同下适度游玩。</li>
+        <li>请合理安排时间，适度游戏，谨防沉迷；本游戏为虚拟娱乐，请勿将游戏结果与现实金钱联系起来。</li>
+      </ol>
+      <h3>五、其他</h3>
+      <ol>
+        <li>继续游玩或登录注册，即视为已阅读并同意本声明。</li>
+        <li>本声明的解释与执行在法律允许的范围内进行；如与法律法规冲突，以法律法规为准。</li>
+        <li>联系邮箱：1461686781zf@gmail.com</li>
+      </ol>
     </div>
-    <div class="field">
-      <label for="wdAccount" id="wdAccountLabel">微信账号</label>
-      <input id="wdAccount" maxlength="40" placeholder="请输入微信账号 / 手机号" autocomplete="off" />
-    </div>
-    <p class="wd-hint">提示：姓名须与本账号实名一致，且须与所绑微信 / 支付宝账号的实名一致，否则无法提现。绑定信息仅保存在本机浏览器，不会上传。</p>
-    <button class="auth-submit" id="wdBindBtn" type="button">绑定账号</button>
-
-    <div class="wd-sec">申请提现</div>
-    <div class="wd-bal">可提现余额 <b id="wdBalance">0</b> 金币</div>
-    <div class="field">
-      <label for="wdAmount">提现金额（金币）</label>
-      <input id="wdAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="请输入提现金额" />
-    </div>
-    <div class="field">
-      <label for="wdConfirmName">确认姓名</label>
-      <input id="wdConfirmName" maxlength="20" placeholder="再次输入绑定姓名" autocomplete="off" />
-    </div>
-    <button class="auth-submit" id="wdSubmitBtn" type="button">提交提现</button>
-    <div class="form-error" id="wdError" role="alert"></div>
-
-    <div class="wd-sec">提现记录</div>
-    <div id="wdRecords"><div class="wd-empty">暂无提现记录</div></div>
-
-    <p class="wd-note">娱乐提示：本游戏为内部娱乐演示，金币为虚拟道具，提现功能为演示效果，不涉及真实资金到账。</p>
-    <button class="close-btn" id="wdClose">关闭</button>
+    <button class="close-btn" id="termsClose" type="button">我知道了</button>
   </div>
 </div>
 
@@ -1159,8 +1149,6 @@ function updateStats(){
   $("spinBtn").disabled = busy || !currentUser;
   $("userChip").textContent = currentUser ? ("玩家：" + currentUser.u) : "未登录";
   $("logoutBtn").classList.toggle("hidden", !currentUser);
-  $("withdrawBtn").classList.toggle("hidden", !currentUser);
-  var wdBalEl=$("wdBalance"); if(wdBalEl) wdBalEl.textContent=fmt(balance);
   $("spinBtn").classList.toggle("free-mode", inFree);
   $("spinBtn").innerHTML = inFree
     ? "<span>免费<small>FREE ×"+free.remaining+"</small></span>"
@@ -2412,6 +2400,7 @@ function authInfo(text){
 }
 async function handleAuthSubmit(ev){
   ev.preventDefault();
+  var ag=$("agreeTerms"); if(ag && !ag.checked){ $("authError").textContent="请先勾选已阅读并同意《法律声明与免责协议》"; return; }
   if(authBusy) return;
   var u=$("authUser").value.trim(), pwd=$("authPass").value;
   if(!/^[一-龥A-Za-z0-9_-]{2,16}$/.test(u)) return authFail("用户名要 2–16 位，只能用中文、字母、数字、下划线或短横线");
@@ -2510,89 +2499,6 @@ function initAccountSystem(){
 }
 
 
-
-/* ================= withdraw (entertainment demo, local only) =================
-   绑定姓名/账号只存本机 localStorage，绝不经任何网络发送。 */
-var wdChannel = "wechat";
-function wdKey(){ return "bounty-queen-withdraw-v1:" + (currentUser ? currentUser.u : "guest"); }
-function wdLoad(){
-  try{
-    var raw = localStorage.getItem(wdKey());
-    if(raw){ var d = JSON.parse(raw); if(d && d.binds && d.records) return d; }
-  }catch(e){}
-  return { binds:{}, records:[] };
-}
-function wdSave(d){ try{ localStorage.setItem(wdKey(), JSON.stringify(d)); }catch(e){} }
-function wdMask(acct){
-  acct = String(acct || "");
-  if(acct.length <= 4) return acct.charAt(0) + "***";
-  if(/^1\d{10}$/.test(acct)) return acct.slice(0,3) + "****" + acct.slice(7);
-  return acct.slice(0,2) + "****" + acct.slice(-2);
-}
-function wdChannelName(ch){ return ch === "alipay" ? "支付宝" : "微信"; }
-function wdErr(msg){ $("wdError").textContent = msg || ""; }
-function renderWithdraw(){
-  var d = wdLoad();
-  $("wdTabWechat").className = "wd-tab" + (wdChannel==="wechat" ? " on-wechat" : "");
-  $("wdTabAlipay").className = "wd-tab" + (wdChannel==="alipay" ? " on-alipay" : "");
-  $("wdBindTitle").textContent = "绑定" + wdChannelName(wdChannel) + "账号";
-  $("wdAccountLabel").textContent = wdChannelName(wdChannel) + "账号";
-  $("wdAccount").placeholder = wdChannel==="alipay" ? "请输入支付宝账号 / 手机号" : "请输入微信账号 / 手机号";
-  var b = d.binds[wdChannel];
-  $("wdBoundInfo").innerHTML = b
-    ? ("已绑定" + wdChannelName(wdChannel) + "：<b>" + escHtml(wdMask(b.account)) + "</b>（" + escHtml(b.name) + "）")
-    : ("尚未绑定" + wdChannelName(wdChannel) + "账号，请先在下方绑定");
-  $("wdBalance").textContent = fmt(balance);
-  var html = "";
-  d.records.slice().reverse().forEach(function(r){
-    html += '<div class="wd-rec">' + escHtml(wdChannelName(r.channel)) + "提现 <b>" + fmt(r.amount) +
-      " 金币</b> · " + escHtml(r.accountMasked) + "<br>" + escHtml(fmtTime(r.time)) +
-      ' · 状态：<span class="st">审核中</span></div>';
-  });
-  $("wdRecords").innerHTML = html || '<div class="wd-empty">暂无提现记录</div>';
-}
-function openWithdraw(){
-  if(!currentUser){ showAuth("login"); return; }
-  wdErr(""); renderWithdraw();
-  $("withdrawModal").classList.remove("hidden");
-}
-function closeWithdraw(){ $("withdrawModal").classList.add("hidden"); }
-function wdBind(){
-  var name = $("wdName").value.trim(), acct = $("wdAccount").value.trim();
-  if(name.length < 2){ wdErr("请输入真实姓名（实名），姓名须与本账号一致"); return; }
-  if(acct.length < 5){ wdErr("请输入正确的" + wdChannelName(wdChannel) + "账号"); return; }
-  var d = wdLoad();
-  d.binds[wdChannel] = { name:name, account:acct };
-  wdSave(d); wdErr(""); renderWithdraw();
-  showToast(wdChannelName(wdChannel) + "账号绑定成功 <b>" + escHtml(wdMask(acct)) + "</b>");
-}
-function wdSubmit(){
-  if(busy || mjBusy || caDrawing){ wdErr("游戏进行中，结束后再提现"); return; }
-  var d = wdLoad(), b = d.binds[wdChannel];
-  if(!b){ wdErr("请先绑定" + wdChannelName(wdChannel) + "账号再提现"); return; }
-  var amt = Math.floor(Number($("wdAmount").value));
-  if(!isFinite(amt) || amt <= 0){ wdErr("提现金额必须大于 0"); return; }
-  if(amt > balance){ wdErr("提现金额不能超过余额，当前余额 " + fmt(balance) + " 金币"); return; }
-  var confirmName = $("wdConfirmName").value.trim();
-  if(confirmName !== b.name){ wdErr("姓名需与绑定账号一致"); return; }
-  balance -= amt;
-  syncBalanceToCloud();
-  d.records.push({ id:Date.now()+"-"+Math.floor(Math.random()*1e6), channel:wdChannel,
-    amount:amt, accountMasked:wdMask(b.account), time:Date.now(), status:"审核中" });
-  wdSave(d);
-  $("wdAmount").value = ""; $("wdConfirmName").value = "";
-  wdErr(""); updateStats(); renderWithdraw(); publishActivitySoon();
-  showToast("提现申请已提交，状态 <b>审核中</b>");
-}
-function initWithdraw(){
-  $("withdrawBtn").addEventListener("click", openWithdraw);
-  $("wdClose").addEventListener("click", closeWithdraw);
-  $("withdrawModal").addEventListener("click", function(e){ if(e.target===this) closeWithdraw(); });
-  $("wdTabWechat").addEventListener("click", function(){ wdChannel="wechat"; wdErr(""); renderWithdraw(); });
-  $("wdTabAlipay").addEventListener("click", function(){ wdChannel="alipay"; wdErr(""); renderWithdraw(); });
-  $("wdBindBtn").addEventListener("click", wdBind);
-  $("wdSubmitBtn").addEventListener("click", wdSubmit);
-}
 
 /* ================= triple: home / navigation / queen ================= */
 var currentGame = "home";
@@ -3468,10 +3374,21 @@ function buildPaytable(){
   $("linesGrid").innerHTML=lh;
 }
 
+
+/* ================= legal terms ================= */
+function openTerms(){ $("termsModal").classList.remove("hidden"); }
+function closeTerms(){ $("termsModal").classList.add("hidden"); }
+function initTerms(){
+  var h=$("termsBtnHome"); if(h) h.addEventListener("click", openTerms);
+  var a=$("termsBtnAuth"); if(a) a.addEventListener("click", function(e){ e.preventDefault(); openTerms(); });
+  $("termsClose").addEventListener("click", closeTerms);
+  $("termsModal").addEventListener("click", function(e){ if(e.target===this) closeTerms(); });
+}
+
 /* ================= init ================= */
 buildCells();
 initTriple();
-initWithdraw();
+initTerms();
 initAccountSystem();
 do{ grid=randomGrid(); }
 while(evaluate(grid).wins.length>0 || countScatter(grid).count>=3);
