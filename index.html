@@ -16,67 +16,86 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"ruiyagames.top 免费在线小游戏","url":"https://ruiyagames.top/","inLanguage":"zh-CN","description":"免费网页游戏合集：饥饿乌龟、赏金女王、麻将胡了、加拿大28，打开浏览器就能玩，无需下载。"},{"@type":"VideoGame","name":"饥饿乌龟","url":"https://ruiyagames.top/turtle/","genre":["休闲游戏","吃鱼游戏"],"gamePlatform":"Web浏览器","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}},{"@type":"VideoGame","name":"赏金女王·麻将胡了·加拿大28","url":"https://ruiyagames.top/bounty/","genre":["休闲游戏","消除游戏"],"gamePlatform":"Web浏览器","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}]}
 </script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1220;color:#eef2f8;line-height:1.7}
-main{max-width:860px;margin:0 auto;padding:48px 20px 40px}
-h1{font-size:34px;margin:0 0 6px}
-.sub{color:#9fb0c7;margin:0 0 32px}
-.game{display:block;background:#16233d;border:1px solid #24365a;border-radius:18px;padding:24px;margin:0 0 20px;color:#eef2f8;text-decoration:none}
-.game:hover{border-color:#3b5a8f}
-.game h2{margin:0 0 8px;font-size:24px}
-.game p{margin:0;color:#c4d0e2}
-.play{display:inline-block;margin-top:14px;background:#2f6fed;color:#fff;padding:8px 20px;border-radius:999px;font-weight:600}
-section{background:#101b30;border:1px solid #1e2e4d;border-radius:18px;padding:24px;margin:0 0 20px}
-section h2{margin:0 0 10px;font-size:20px}
-section p,section li{color:#c4d0e2}
-ul{margin:8px 0;padding-left:22px}
-footer{color:#8fa1ba;font-size:14px;text-align:center;padding:10px 0 30px}
-footer a{color:#9fc0ff}
-</style>
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6090455269049183" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#070d1a;color:#eef2f8;line-height:1.7}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;background:rgba(7,13,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid #1c2c4d}
+.logo{font-size:20px;font-weight:900;letter-spacing:.3px;text-decoration:none}
+.logo span{color:#f5c542}
+.navlinks{display:flex;gap:18px;font-size:15px}
+.navlinks a{color:#c4d0e2;text-decoration:none}
+.navlinks a:hover{color:#fff}
+.hero{text-align:center;padding:72px 20px 56px;background:radial-gradient(700px 320px at 50% -60px,rgba(47,111,237,.35),transparent),radial-gradient(500px 260px at 85% 0,rgba(245,197,66,.14),transparent)}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.25;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:#f5c542}
+.hero p{max-width:640px;margin:0 auto 26px;color:#aebdd2;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(180deg,#ffd76a,#f0a92e);color:#231600;font-weight:900;text-decoration:none;padding:13px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(240,169,46,.35)}
+main{max-width:960px;margin:0 auto;padding:10px 20px 30px}
+h2.sec{font-size:24px;margin:38px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:14px}}
+.card{background:linear-gradient(180deg,#14233f,#0f1a30);border:1px solid #24365a;border-radius:20px;padding:26px}
+.card:hover{border-color:#3b5a8f}
+.card .icon{font-size:44px;line-height:1}
+.card h3{margin:12px 0 8px;font-size:22px}
+.card p{margin:0 0 18px;color:#c4d0e2}
+.play{display:inline-block;background:#2f6fed;color:#fff;font-weight:700;text-decoration:none;padding:9px 26px;border-radius:999px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.feats{grid-template-columns:1fr}}
+.feat{background:#0f1a30;border:1px solid #1e2e4d;border-radius:16px;padding:20px}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:#aebdd2;font-size:15px}
+.about{color:#c4d0e2}
+footer{margin-top:50px;border-top:1px solid #1c2c4d;padding:28px 20px 36px;text-align:center;color:#8fa1ba;font-size:14px}
+footer a{color:#9fc0ff;text-decoration:none}
+</style>
 </head>
 <body>
+<nav>
+<a class="logo" href="./">🐸 ruiya<span>games</span>.top</a>
+<div class="navlinks"><a href="./">首页</a><a href="#games">游戏</a><a href="privacy.html">隐私政策</a></div>
+</nav>
+
+<header class="hero">
+<h1>免费在线小游戏<br><em>打开浏览器就能玩</em></h1>
+<p>饥饿乌龟、赏金女王、麻将胡了、加拿大28——免费网页游戏合集，无需下载安装，手机和电脑都能玩，碎片时间放松一下。</p>
+<a class="btn" href="#games">▶ 开始游戏</a>
+</header>
+
 <main>
-<h1>🐸 ruiya 的游戏</h1>
-<p class="sub">免费网页小游戏，打开浏览器就能玩，无需下载、无需安装。手机和电脑都可以玩，建议横屏体验更佳。</p>
+<h2 class="sec" id="games">🎮 精选游戏</h2>
+<div class="grid">
+<div class="card">
+<div class="icon">🐢</div>
+<h3>饥饿乌龟</h3>
+<p>操控小乌龟在海里吃鱼长大，躲开大鲨鱼和水母，还能和朋友用房间码联机一起玩。吃得越多长得越大，长到一定程度连鲨鱼都能吃掉！收集金币兑换各种乌龟皮肤和技能。</p>
+<a class="play" href="turtle/">进入游戏</a>
+</div>
+<div class="card">
+<div class="icon">👑</div>
+<h3>赏金女王 · 麻将胡了 · 加拿大28</h3>
+<p>三个休闲小游戏合集，共用一个账号和金币余额。《赏金女王》寻宝主题消除连锁；《麻将胡了》麻将牌消除胡牌；《加拿大28》每分钟开奖猜大小单双。虚拟金币，纯娱乐体验。</p>
+<a class="play" href="bounty/">进入游戏</a>
+</div>
+</div>
 
-<a class="game" href="turtle/">
-<h2>🐢 饥饿乌龟</h2>
-<p>操控小乌龟在海里吃鱼长大，躲开大鲨鱼和水母，还能和朋友用房间码联机一起玩。吃得越多长得越大，长到一定程度连鲨鱼都能吃掉！收集金币可以兑换各种乌龟皮肤和技能。</p>
-<span class="play">开始游戏</span>
-</a>
+<h2 class="sec">✨ 玩法特色</h2>
+<div class="feats">
+<div class="feat"><h3>🐟 吃鱼成长</h3><p>《饥饿乌龟》用虚拟摇杆控制乌龟游动吃鱼得分，单机、好友房间码联机、全服大平台三种模式可选。</p></div>
+<div class="feat"><h3>💎 消除连锁</h3><p>《赏金女王》《麻将胡了》相同图案消除得分，连锁倍数越来越高，集齐特殊图案触发免费旋转。</p></div>
+<div class="feat"><h3>🎲 猜大小单双</h3><p>《加拿大28》每 60 秒开奖一次，三个数字相加得到 0–27，猜大小、单双等玩法，虚拟金币下注。</p></div>
+</div>
 
-<a class="game" href="bounty/">
-<h2>👑 赏金女王 · 麻将胡了 · 加拿大28</h2>
-<p>三个休闲小游戏合集，共用一个账号和金币余额。《赏金女王》是寻宝主题消除连锁玩法；《麻将胡了》用麻将牌消除胡牌；《加拿大28》每分钟开奖猜大小单双。全部使用虚拟金币，仅供娱乐。</p>
-<span class="play">开始游戏</span>
-</a>
-
-<section>
-<h2>玩法说明</h2>
-<ul>
-<li><strong>饥饿乌龟：</strong>用虚拟摇杆控制乌龟游动，吃小鱼得分长大；比你大的鱼和鲨鱼会咬你，注意躲避。单机、好友房间码联机、全服大平台三种模式可选。</li>
-<li><strong>赏金女王：</strong>点击旋转，相同图案连成一线即可消除得分，连锁消除倍数越来越高，集齐夺宝图案触发免费旋转。</li>
-<li><strong>麻将胡了：</strong>旋转后相同麻将牌达到一定数量自动消除，连续消除倍数翻倍，出现「胡」牌触发免费旋转。</li>
-<li><strong>加拿大28：</strong>每 60 秒开奖一次，三个数字相加得到 0–27，猜大小、单双等玩法，虚拟金币下注。</li>
-<li>游戏内金币均为虚拟道具，不能充值、不能兑换现金，仅供娱乐体验。</li>
-</ul>
-</section>
-
-<section>
-<h2>免费在线小游戏，无需下载</h2>
-<p>这里是 ruiya 的免费网页游戏站，收录多款休闲游戏：喜欢吃鱼游戏可以玩《饥饿乌龟》，操控乌龟吃鱼长大、躲鲨鱼、和朋友联机；喜欢消除类小游戏可以玩《赏金女王》和《麻将胡了》；想玩猜大小单双的休闲小游戏可以试试《加拿大28》。所有在线小游戏都无需下载安装，手机和电脑打开浏览器就能玩，适合碎片时间放松一下。</p>
-</section>
-
-<section>
-<h2>关于本站</h2>
-<p>本站是个人开发的免费休闲小游戏网站，游戏内容持续更新中。如果遇到打不开、卡顿或账号问题，欢迎通过邮箱联系我们：<a href="mailto:1461686781zf@gmail.com" style="color:#9fc0ff">1461686781zf@gmail.com</a></p>
-</section>
+<h2 class="sec">关于本站</h2>
+<p class="about">本站是个人开发的免费休闲小游戏网站，收录吃鱼游戏、消除游戏等多种在线小游戏，内容持续更新中。所有游戏均为免费网页游戏，无需下载，手机横屏体验更佳。如果遇到打不开、卡顿或账号问题，欢迎通过邮箱联系：<a href="mailto:1461686781zf@gmail.com" style="color:#9fc0ff">1461686781zf@gmail.com</a></p>
 </main>
+
 <footer>
-<p><a href="privacy.html">隐私政策</a> · 联系邮箱：1461686781zf@gmail.com</p>
-<p>© 2026 ruiyagames.top · 虚拟金币仅供娱乐，请合理安排游戏时间</p>
+<p>© 2026 ruiyagames.top · <a href="privacy.html">隐私政策</a> · 联系邮箱：1461686781zf@gmail.com</p>
+<p>本站游戏为纯娱乐体验，虚拟金币无现金价值，不能充值、不能提现、不能兑换现金或实物，请合理安排游戏时间。</p>
 </footer>
 </body>
 </html>
