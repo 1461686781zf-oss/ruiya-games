@@ -446,15 +446,6 @@
       <h1>欢乐三合一</h1>
       <p id="homeWelcome">三款游戏共用同一账号余额，选一款开始玩</p>
     </div>
-    <section class="ad-gift" id="adGift" aria-label="新人广告礼包">
-      <h2>🎁 新人广告礼包</h2>
-      <p class="ad-desc">没金币不用等发放：看广告得金币，三款游戏通用</p>
-      <div class="ad-progress"><div class="ad-progress-fill" id="adProgressFill"></div></div>
-      <p class="ad-progress-txt" id="adProgressText">已看 0/5</p>
-      <p class="ad-milestones">看 1 个 +1,000 金币 · 累计 3 个开青铜宝箱（3,000–8,000）· 累计 5 个开黄金宝箱（10,000–30,000）</p>
-      <button class="ad-btn" id="adRewardBtn" type="button">看广告 +1,000 金币</button>
-      <p class="ad-note">每天最多看 5 个，次日重置 · 金币为虚拟道具</p>
-    </section>
     <div class="game-cards">
       <button class="game-card card-bounty" id="cardBounty" type="button">
         <span class="card-art"><svg viewBox="0 0 100 100"><path d="M12 72 L18 34 L38 54 L50 26 L62 54 L82 34 L88 72 Z" fill="#f5c542" stroke="#b97e12" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="72" width="76" height="11" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2.5"/><circle cx="18" cy="30" r="6" fill="#ffdf8a" stroke="#b97e12" stroke-width="2.5"/><circle cx="50" cy="21" r="7" fill="#ffdf8a" stroke="#b97e12" stroke-width="2.5"/><circle cx="82" cy="30" r="6" fill="#ffdf8a" stroke="#b97e12" stroke-width="2.5"/><path d="M50 44 L58 56 L50 68 L42 56 Z" fill="#e8452c"/><circle cx="30" cy="60" r="4.5" fill="#14b8a6"/><circle cx="70" cy="60" r="4.5" fill="#8b3fd9"/></svg></span>
@@ -766,8 +757,7 @@
         <li>游戏内「金币」为<b>虚拟道具，没有任何现金价值</b>，不是货币、不是财产凭证，不代表任何债权或收益权。</li>
         <li>虚拟金币<b>不能充值购买</b>：本游戏不设任何充值入口，不收取玩家任何费用。</li>
         <li>虚拟金币<b>不能提现，不能兑换现金、实物或任何有价物品</b>，也不能转让、出售、交易或赠与他人。任何声称可以把本游戏金币换成钱的人或渠道均与本游戏无关，请勿相信，谨防诈骗。</li>
-        <li>虚拟金币只能通过免费方式获得：游戏内游玩、看广告礼包、管理员免费赠送等，且<b>仅限在本游戏内使用</b>。</li>
-        <li>看广告获得的金币是游戏内奖励，与广告收益无关，不构成任何分成或报酬承诺。</li>
+        <li>虚拟金币只能通过免费方式获得：游戏内游玩、管理员免费发放等，且<b>仅限在本游戏内使用</b>。</li>
       </ol>
       <h3>三、账号与数据</h3>
       <ol>
@@ -1687,12 +1677,12 @@ async function startPlay(){
 }
 
 /* ================= 新人广告礼包 =================
-   AD_REWARD_URL 由运营填入 LootLabs Monetized Link（完成任务后回跳
+   AD_REWARD_URL 广告链接已撤下（完成任务后回跳
    本页 ?ad=done）。占位未替换前按钮只提示、不发奖、不生成 token。
    发奖条件：回跳带 ?ad=done 且本机有点击时生成的一次性 pending
    token（按账号存、6 小时有效）；发奖后立即清 token，刷新/重访
    ?ad=done 不会重复发。每日进度按账号存本机，次日自动重置。 */
-var AD_REWARD_URL = "https://loot-link.com/s?cuRogSM3";
+var AD_REWARD_URL = "";
 var AD_DAILY_MAX = 5, AD_COIN = 1000;
 var adReturnSeen = false, adOpenForTest = null;
 function adToday(){ var d=new Date();
@@ -1738,7 +1728,7 @@ function startAdReward(){
 }
 window.__adRewardClick=function(){ startAdReward(); };
 function adEntryHtml(){
-  return ' <button class="ad-mini-btn" type="button" onclick="__adRewardClick()">🎁 看广告得金币</button>';
+  return '';
 }
 function checkAdReturn(){
   try{
@@ -1775,8 +1765,8 @@ function checkAdReturn(){
 }
 
 function showNeedFunds(){
-  setMsg('余额不足啦，看广告就能得金币'+adEntryHtml()+'<br>也可以等待为你 <span class="hl">发放资金</span>，到账后这里会实时更新');
-  showToast("余额不足，点「看广告得金币」马上领");
+  setMsg('余额不足啦，请等待为你 <span class="hl">发放金币</span>，到账后这里会实时更新');
+  showToast("余额不足，请等待发放金币");
 }
 
 /* ================= controls ================= */
@@ -2373,8 +2363,8 @@ function enterGame(rec,isNew){
   showView("home");
   updateStats();
   if(isNew){
-    showToast("注册成功！点主页「新人广告礼包」看广告得金币");
-    setMsg('注册成功，当前余额 <span class="hl">0</span>。看广告就能得金币'+adEntryHtml()+'，也可以等待发放资金');
+    showToast("注册成功！金币由管理员发放，到账后即可游玩");
+    setMsg('注册成功，当前余额 <span class="hl">0</span>。请等待管理员发放金币');
   }else if(balance<=0){
     setMsg('欢迎回来，<span class="hl">'+escHtml(rec.u)+'</span>。当前余额 0，请等待发放资金');
   }else{
@@ -2763,7 +2753,7 @@ async function mjDoSpin(isFree){
   var spinBet = isFree ? mjFree.bet : bet();
   var ladder = isFree ? MJ_FREE_LADDER : MJ_LADDER;
   if(!isFree){
-    if(balance < spinBet){ mjAuto=false; showNeedFunds(); mjSetMsg('余额不足啦，看广告就能得金币'+adEntryHtml()+'<br>也可以等待 <span class="hl">发放资金</span> 到账后继续'); updateStats(); return false; }
+    if(balance < spinBet){ mjAuto=false; showNeedFunds(); mjSetMsg('余额不足啦，请等待 <span class="hl">发放金币</span> 到账后继续'); updateStats(); return false; }
     balance -= spinBet;
     syncBalanceToCloud();
     mjFree.awarded = 0;
@@ -3095,7 +3085,7 @@ function caPlaceBet(key, amount){
   if(!currentUser){ showAuth("login"); return false; }
   if(!caOpt(key) || !isFinite(amount) || amount <= 0) return false;
   if(caLocked()){ caSetMsg("本期已封盘，等下一期再下注"); showToast("已封盘，下一期再下注"); return false; }
-  if(balance < amount){ showNeedFunds(); caSetMsg('余额不足啦，看广告就能得金币'+adEntryHtml()+'<br>也可以等待 <span class="hl">发放资金</span> 到账后继续'); return false; }
+  if(balance < amount){ showNeedFunds(); caSetMsg('余额不足啦，请等待 <span class="hl">发放金币</span> 到账后继续'); return false; }
   ac();
   balance -= amount;
   caBets[key] = (caBets[key]||0) + amount;
@@ -3209,7 +3199,7 @@ function initTriple(){
   mjRender(); mjRenderMult(0,false);
   caBuildGrid(); caLoadHistory(); renderCanada();
   setInterval(caTick, 250);
-  $("adRewardBtn").addEventListener("click", function(){ SFX.click(); startAdReward(); });
+  var adBtn=$("adRewardBtn"); if(adBtn) adBtn.addEventListener("click", function(){ SFX.click(); startAdReward(); });
   $("cardBounty").addEventListener("click", function(){ enterView("bounty"); });
   $("cardMahjong").addEventListener("click", function(){ enterView("mahjong"); });
   $("cardCanada").addEventListener("click", function(){ enterView("canada"); });
